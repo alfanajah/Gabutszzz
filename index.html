@@ -25,14 +25,104 @@
     <!-- Top Scroll Progress Bar -->
     <div class="scroll-progress-bar" id="scroll-progress"></div>
 
-    <!-- Retro Pixel Loading Screen -->
+    <!-- Authentic 8-Bit Retro Arcade Loading Screen (Unified Theme) -->
     <div id="loading-screen">
-        <div class="pixel-container">
-            <h1 class="pixel-title">PORTFOLIO WORLD</h1>
-            <div class="pixel-bar">
-                <div class="pixel-progress"></div>
+        <canvas id="pixel-starfield"></canvas>
+        <div class="crt-scanlines"></div>
+
+        <!-- 8-Bit Solar System Ornaments -->
+        <div class="solar-orbit orbit-1">
+            <div class="planet planet-saturn" title="Saturn">🪐</div>
+        </div>
+        <div class="solar-orbit orbit-2">
+            <div class="planet planet-earth" title="Earth">🌍</div>
+            <div class="planet planet-moon" title="Moon">🌙</div>
+        </div>
+        <div class="solar-orbit orbit-3">
+            <div class="planet planet-mars" title="Mars">🔴</div>
+            <div class="planet planet-sun" title="Sun">☀️</div>
+        </div>
+
+        <div class="pixel-shooting-comet">☄️</div>
+        <div class="pixel-spacecraft">🚀</div>
+
+        <!-- Matching Website Hero Floating Badges -->
+        <div class="pixel-floating-decor dec-1">&lt;dev/&gt;</div>
+        <div class="pixel-floating-decor dec-2">⚡ 100%</div>
+        <div class="pixel-floating-decor dec-3">🎨 Design</div>
+        <div class="pixel-floating-decor dec-4">💻 FullStack</div>
+
+        <!-- 4 Corner Pixel Brackets -->
+        <div class="corner-bracket bracket-tl">[ GALAXY: MILKY WAY ]</div>
+        <div class="corner-bracket bracket-tr">[ ● ONLINE ]</div>
+        <div class="corner-bracket bracket-bl">[ PLANET: EARTH 🌍 ]</div>
+        <div class="corner-bracket bracket-br">[ SFX: 8-BIT ]</div>
+
+        <!-- Arcade Top Score Header -->
+        <div class="arcade-header">
+            <div class="arcade-stat"><span>USER</span><span class="stat-val">ALFAN.</span></div>
+            <div class="arcade-stat"><span>ROLE</span><span class="stat-val">DEV & DESIGNER</span></div>
+            <div class="arcade-stat"><span>COINS</span><span class="stat-val">🪙x99</span></div>
+            <div class="arcade-stat"><span>LIVES</span><span class="stat-val">❤️❤️❤️</span></div>
+            <div class="arcade-stat"><span>STAGE</span><span class="stat-val">WORLD 1-1</span></div>
+        </div>
+
+        <!-- 8-Bit Pixel Container -->
+        <div class="pixel-arcade-box">
+            <!-- Brand Logo Box matching Navbar -->
+            <div class="loading-logo-row">
+                <span class="logo-box">A</span>
+                <span class="logo-text">ALFAN<span class="logo-dot">.</span></span>
             </div>
-            <p class="pixel-text">Loading 8-Bit World... Ready!</p>
+
+            <h1 class="pixel-arcade-title">PORTOFOLIO WORLD</h1>
+            <p class="pixel-arcade-sub">Student Developer &amp; Designer</p>
+
+            <!-- 8-Bit Player Class Stats Card -->
+            <div class="pixel-player-card">
+                <span class="card-item">CLASS: FULLSTACK DEV</span>
+                <span class="card-divider">|</span>
+                <span class="card-item">LVL: 99</span>
+                <span class="card-divider">|</span>
+                <span class="card-item">HP: 100/100 ⚡</span>
+            </div>
+
+            <!-- 8-Bit Segmented Block Progress Bar Container -->
+            <div class="pixel-bar-container">
+                <div class="pixel-blocks-wrapper" id="pixel-blocks-wrapper">
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                    <div class="pixel-block"></div>
+                </div>
+            </div>
+
+            <div class="pixel-counter-row">
+                <span class="pixel-label">INITIALIZING PORTOFOLIO...</span>
+                <span class="pixel-percentage" id="loading-percentage">0%</span>
+            </div>
+
+            <!-- 8-Bit Pixel Status Dialog -->
+            <div class="pixel-status-dialog">
+                <span class="pixel-dialog-icon">💬</span>
+                <span class="pixel-dialog-text" id="loading-status">LOADING ALFAN PORTOFOLIO...</span>
+            </div>
+
+            <!-- Flashing Arcade Press Start Button -->
+            <button id="loading-start-btn" class="pixel-press-start-btn" style="display: none;">
+                ▶ PRESS START [ENTER]
+            </button>
+        </div>
+
+        <!-- Arcade Bottom Footer -->
+        <div class="arcade-footer">
+            <span>© 2026 ALFAN DEV • PRESS SPACE OR CLICK ANYWHERE</span>
         </div>
     </div>
 

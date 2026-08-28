@@ -1,9 +1,79 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
-    // LOADING SCREEN FADEOUT & HERO ENTRY ANIMATION
+    // AUTHENTIC 8-BIT RETRO ARCADE LOADING SCREEN
     // ==========================================
     const loadingScreen = document.getElementById('loading-screen');
+    const percentageText = document.getElementById('loading-percentage');
+    const statusText = document.getElementById('loading-status');
+    const startBtn = document.getElementById('loading-start-btn');
     const heroSection = document.getElementById('hero');
+    const pixelBlocks = document.querySelectorAll('.pixel-block');
+
+    // Pixel Starfield Canvas Background
+    const starfieldCanvas = document.getElementById('pixel-starfield');
+    if (starfieldCanvas) {
+        const ctx = starfieldCanvas.getContext('2d');
+        let width = starfieldCanvas.width = window.innerWidth;
+        let height = starfieldCanvas.height = window.innerHeight;
+
+        const stars = Array.from({ length: 45 }, () => ({
+            x: Math.floor(Math.random() * width),
+            y: Math.floor(Math.random() * height),
+            size: Math.random() > 0.7 ? 3 : 2,
+            speed: Math.random() * 0.8 + 0.2,
+            color: ['#ffffff', '#38bdf8', '#facc15', '#4ade80'][Math.floor(Math.random() * 4)]
+        }));
+
+        const drawStarfield = () => {
+            ctx.fillStyle = '#04040a';
+            ctx.fillRect(0, 0, width, height);
+
+            stars.forEach(star => {
+                ctx.fillStyle = star.color;
+                ctx.fillRect(star.x, star.y, star.size, star.size);
+                star.y += star.speed;
+                if (star.y > height) {
+                    star.y = 0;
+                    star.x = Math.floor(Math.random() * width);
+                }
+            });
+        };
+
+        const starInterval = setInterval(drawStarfield, 40);
+        window.addEventListener('resize', () => {
+            width = starfieldCanvas.width = window.innerWidth;
+            height = starfieldCanvas.height = window.innerHeight;
+        });
+    }
+
+    // Shared Web Audio Synthesizer for Retro SFX
+    let sharedAudioCtx = null;
+    const playRetroBeep = (freq = 600, duration = 0.04) => {
+        try {
+            if (!sharedAudioCtx) sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+            
+            const osc = sharedAudioCtx.createOscillator();
+            const gain = sharedAudioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(freq, sharedAudioCtx.currentTime);
+            gain.gain.setValueAtTime(0.04, sharedAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(sharedAudioCtx.destination);
+            osc.start();
+            osc.stop(sharedAudioCtx.currentTime + duration);
+        } catch (e) {
+            // Audio permission ignored smoothly if blocked by browser
+        }
+    };
+
+    const playLevelUpSound = () => {
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+            setTimeout(() => playRetroBeep(freq, 0.1), idx * 80);
+        });
+    };
 
     const triggerHeroEntry = () => {
         if (heroSection) {
@@ -12,13 +82,82 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (loadingScreen) {
-        setTimeout(() => {
-            loadingScreen.style.opacity = '0';
+        const statusDialogs = [
+            { pct: 0, msg: 'LOADING 8-BIT SPRITES...' },
+            { pct: 20, msg: 'POWERING UP NES ENGINE...' },
+            { pct: 40, msg: 'PRELOADING WORLD 1-1 ASSETS...' },
+            { pct: 60, msg: 'CONNECTING TO ALFAN PORTFOLIO...' },
+            { pct: 80, msg: 'INITIALIZING PLAYER 1...' },
+            { pct: 100, msg: '● READY! PRESS ENTER TO PLAY' }
+        ];
+
+        let progress = 0;
+        let isDone = false;
+        let lastActiveBlockCount = 0;
+        const totalDuration = 2200;
+        const stepInterval = 25;
+        const baseIncrement = 100 / (totalDuration / stepInterval);
+
+        const finishLoadingScreen = () => {
+            if (isDone) return;
+            isDone = true;
+            playLevelUpSound();
+
+            loadingScreen.classList.add('fade-out');
             setTimeout(() => {
                 loadingScreen.style.display = 'none';
                 triggerHeroEntry();
-            }, 500); // 500ms for loading screen fadeout
-        }, 3000); // 3 seconds delay for loading screen
+            }, 600);
+        };
+
+        const updateLoading = () => {
+            progress += baseIncrement + (Math.random() * 0.8);
+            if (progress > 100) progress = 100;
+
+            const currentPct = Math.floor(progress);
+
+            if (percentageText) percentageText.textContent = `${currentPct}%`;
+
+            // Update 10 segmented 8-bit blocks
+            const activeBlockCount = Math.min(10, Math.floor(currentPct / 10));
+            if (activeBlockCount > lastActiveBlockCount) {
+                lastActiveBlockCount = activeBlockCount;
+                playRetroBeep(350 + (activeBlockCount * 50), 0.05);
+            }
+
+            pixelBlocks.forEach((block, idx) => {
+                if (idx < activeBlockCount) {
+                    block.classList.add('active');
+                } else {
+                    block.classList.remove('active');
+                }
+            });
+
+            // Update status text
+            for (let i = statusDialogs.length - 1; i >= 0; i--) {
+                if (currentPct >= statusDialogs[i].pct) {
+                    if (statusText && statusText.textContent !== statusDialogs[i].msg) {
+                        statusText.textContent = statusDialogs[i].msg;
+                    }
+                    break;
+                }
+            }
+
+            if (progress < 100) {
+                setTimeout(updateLoading, stepInterval);
+            } else {
+                if (startBtn) {
+                    startBtn.style.display = 'block';
+                    startBtn.addEventListener('click', finishLoadingScreen);
+                }
+
+                setTimeout(() => {
+                    finishLoadingScreen();
+                }, 2200);
+            }
+        };
+
+        updateLoading();
     } else {
         triggerHeroEntry();
     }
@@ -30,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('nav-links');
     const links = document.querySelectorAll('.nav-link');
-    const progressBar = document.getElementById('scroll-progress');
+    const scrollProgressBar = document.getElementById('scroll-progress');
 
     const handleScroll = () => {
         const scrollTop = window.scrollY;
@@ -44,9 +183,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Update scroll progress bar
-        if (progressBar && docHeight > 0) {
+        if (scrollProgressBar && docHeight > 0) {
             const scrollPercent = (scrollTop / docHeight) * 100;
-            progressBar.style.width = scrollPercent + '%';
+            scrollProgressBar.style.width = scrollPercent + '%';
         }
     };
 
@@ -379,7 +518,6 @@ Thank you for reviewing my CV!
     // ==========================================
     // RETRO 8-BIT AUDIO SYNTHESIZER CLICK SOUND
     // ==========================================
-    let audioCtx = null;
     let sfxEnabled = true;
 
     const soundBtn = document.getElementById('sound-toggle');
@@ -393,28 +531,28 @@ Thank you for reviewing my CV!
     const playRetroClick = () => {
         if (!sfxEnabled) return;
         try {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume();
             }
 
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            const osc = sharedAudioCtx.createOscillator();
+            const gain = sharedAudioCtx.createGain();
 
             osc.type = 'square';
-            osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+            osc.frequency.setValueAtTime(440, sharedAudioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, sharedAudioCtx.currentTime + 0.08);
 
-            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.06, sharedAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.08);
 
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(sharedAudioCtx.destination);
 
             osc.start();
-            osc.stop(audioCtx.currentTime + 0.08);
+            osc.stop(sharedAudioCtx.currentTime + 0.08);
         } catch (err) {
             // Audio Context disabled
         }
