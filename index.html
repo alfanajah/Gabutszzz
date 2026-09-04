@@ -1,64 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Micro+5&display=swap" rel="stylesheet">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Micro+5&family=Mountains+of+Christmas:wght@400;700&family=Story+Script&family=Tangerine:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Micro+5&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Micro+5&family=Mountains+of+Christmas:wght@400;700&family=Story+Script&family=Tangerine:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Top Scroll Progress Bar -->
     <div class="scroll-progress-bar" id="scroll-progress"></div>
 
-    <!-- Authentic 8-Bit Retro Arcade Loading Screen (Unified Theme) -->
-    <div id="loading-screen">
-        <canvas id="pixel-starfield"></canvas>
+    <!-- ========================================================================== -->
+    <!-- OLD LOADING SCREEN (DISABLED - NOT DELETED AS REQUESTED)                     -->
+    <!-- ========================================================================== -->
+    <!-- 
+    <div id="old-loading-screen" style="display:none !important;">
+        <canvas id="pixel-starfield-old"></canvas>
         <div class="crt-scanlines"></div>
 
-        <!-- 8-Bit Solar System Ornaments -->
-        <div class="solar-orbit orbit-1">
-            <div class="planet planet-saturn" title="Saturn">🪐</div>
-        </div>
-        <div class="solar-orbit orbit-2">
-            <div class="planet planet-earth" title="Earth">🌍</div>
-            <div class="planet planet-moon" title="Moon">🌙</div>
-        </div>
-        <div class="solar-orbit orbit-3">
-            <div class="planet planet-mars" title="Mars">🔴</div>
-            <div class="planet planet-sun" title="Sun">☀️</div>
-        </div>
+        <div class="solar-orbit orbit-1"><div class="planet planet-saturn">🪐</div></div>
+        <div class="solar-orbit orbit-2"><div class="planet planet-earth">🌍</div><div class="planet planet-moon">🌙</div></div>
+        <div class="solar-orbit orbit-3"><div class="planet planet-mars">🔴</div><div class="planet planet-sun">☀️</div></div>
 
         <div class="pixel-shooting-comet">☄️</div>
         <div class="pixel-spacecraft">🚀</div>
 
-        <!-- Matching Website Hero Floating Badges -->
         <div class="pixel-floating-decor dec-1">&lt;dev/&gt;</div>
         <div class="pixel-floating-decor dec-2">⚡ 100%</div>
         <div class="pixel-floating-decor dec-3">🎨 Design</div>
         <div class="pixel-floating-decor dec-4">💻 FullStack</div>
 
-        <!-- 4 Corner Pixel Brackets -->
         <div class="corner-bracket bracket-tl">[ GALAXY: MILKY WAY ]</div>
         <div class="corner-bracket bracket-tr">[ ● ONLINE ]</div>
         <div class="corner-bracket bracket-bl">[ PLANET: EARTH 🌍 ]</div>
         <div class="corner-bracket bracket-br">[ SFX: 8-BIT ]</div>
 
-        <!-- Arcade Top Score Header -->
         <div class="arcade-header">
             <div class="arcade-stat"><span>USER</span><span class="stat-val">ALFAN.</span></div>
             <div class="arcade-stat"><span>ROLE</span><span class="stat-val">DEV & DESIGNER</span></div>
@@ -67,18 +57,13 @@
             <div class="arcade-stat"><span>STAGE</span><span class="stat-val">WORLD 1-1</span></div>
         </div>
 
-        <!-- 8-Bit Pixel Container -->
         <div class="pixel-arcade-box">
-            <!-- Brand Logo Box matching Navbar -->
             <div class="loading-logo-row">
                 <span class="logo-box">A</span>
                 <span class="logo-text">ALFAN<span class="logo-dot">.</span></span>
             </div>
-
             <h1 class="pixel-arcade-title">PORTOFOLIO WORLD</h1>
             <p class="pixel-arcade-sub">Student Developer &amp; Designer</p>
-
-            <!-- 8-Bit Player Class Stats Card -->
             <div class="pixel-player-card">
                 <span class="card-item">CLASS: FULLSTACK DEV</span>
                 <span class="card-divider">|</span>
@@ -86,8 +71,108 @@
                 <span class="card-divider">|</span>
                 <span class="card-item">HP: 100/100 ⚡</span>
             </div>
+            <div class="pixel-bar-container">
+                <div class="pixel-blocks-wrapper">
+                    <div class="pixel-block"></div>
+                </div>
+            </div>
+            <div class="pixel-counter-row">
+                <span class="pixel-label">INITIALIZING PORTOFOLIO...</span>
+                <span class="pixel-percentage">0%</span>
+            </div>
+            <div class="pixel-status-dialog">
+                <span class="pixel-dialog-icon">💬</span>
+                <span class="pixel-dialog-text">LOADING ALFAN PORTOFOLIO...</span>
+            </div>
+            <button class="pixel-press-start-btn">▶ PRESS START [ENTER]</button>
+        </div>
+        <div class="arcade-footer">
+            <span>© 2026 ALFAN DEV</span>
+        </div>
+    </div>
+    -->
 
-            <!-- 8-Bit Segmented Block Progress Bar Container -->
+    <!-- ========================================================================== -->
+    <!-- NEW 8-BIT RETRO PIXEL ADVENTURE LOADING SCREEN (WEBSITE THEME COLORS)       -->
+    <!-- ========================================================================== -->
+    <div id="loading-screen" class="new-pixel-loading-screen">
+        <canvas id="pixel-starfield"></canvas>
+        <div class="pixel-crt-scanlines"></div>
+        <div class="pixel-grid-bg"></div>
+
+        <!-- Drifting Pixel Clouds -->
+        <div class="pixel-cloud cloud-1">☁️</div>
+        <div class="pixel-cloud cloud-2">☁️</div>
+        <div class="pixel-cloud cloud-3">☁️</div>
+
+        <!-- Floating Pixel Ornaments & Collectibles (Rich Visual Decor) -->
+        <div class="pixel-decor-item item-coin" style="top: 20%; left: 10%;" title="Pixel Coin">🪙</div>
+        <div class="pixel-decor-item item-gem" style="top: 28%; right: 12%;" title="Pixel Gem">💎</div>
+        <div class="pixel-decor-item item-heart" style="top: 68%; left: 8%;" title="Pixel Life">❤️</div>
+        <div class="pixel-decor-item item-star" style="top: 65%; right: 10%;" title="Pixel Star">⭐</div>
+        <div class="pixel-decor-item item-potion" style="top: 18%; right: 28%;" title="Mana Potion">🧪</div>
+        <div class="pixel-decor-badge badge-code" style="top: 76%; right: 22%;">&lt;code/&gt;</div>
+        <div class="pixel-decor-badge badge-design" style="top: 22%; left: 24%;">🎨 DESIGN</div>
+        <div class="pixel-decor-badge badge-stack" style="top: 75%; left: 22%;">💻 FULLSTACK</div>
+
+        <!-- 8-Bit Floating Pixel Islands (Mario/Minecraft style) -->
+        <div class="pixel-floating-island island-left">
+            <div class="pixel-mystery-block" title="Bonus Block">❓</div>
+            <div class="island-ground"></div>
+        </div>
+
+        <div class="pixel-floating-island island-right">
+            <div class="pixel-treasure-chest" id="pixel-chest" title="Treasure Chest">🎁</div>
+            <div class="island-ground"></div>
+        </div>
+
+        <!-- 4 Corner Pixel Neon Brackets -->
+        <div class="corner-bracket bracket-tl">[ 🎮 STAGE 1-1: PORTOFOLIO ]</div>
+        <div class="corner-bracket bracket-tr">[ ⚡ SYSTEM: ONLINE ]</div>
+        <div class="corner-bracket bracket-bl">[ 👤 ALFAN DEV ]</div>
+        <div class="corner-bracket bracket-br">[ 🔊 SFX: ACTIVE ]</div>
+
+        <!-- Top Arcade HUD Bar -->
+        <div class="arcade-header">
+            <div class="arcade-stat"><span>PLAYER</span><span class="stat-val">ALFAN.</span></div>
+            <div class="arcade-stat"><span>HP</span><span class="stat-val">❤️❤️❤️</span></div>
+            <div class="arcade-stat"><span>MANA</span><span class="stat-val">⚡100%</span></div>
+            <div class="arcade-stat"><span>COINS</span><span class="stat-val">🪙x99</span></div>
+            <div class="arcade-stat"><span>EXP</span><span class="stat-val">9999</span></div>
+        </div>
+
+        <!-- Central 8-Bit Pixel Card Container -->
+        <div class="pixel-arcade-box">
+            <!-- Brand Logo Matching Website Navbar -->
+            <div class="loading-logo-row">
+                <span class="logo-box">A</span>
+                <span class="logo-text">ALFAN<span class="logo-dot">.</span></span>
+            </div>
+
+            <h1 class="pixel-arcade-title">PIXEL WORLD</h1>
+            <p class="pixel-arcade-sub">Student Developer &amp; Designer</p>
+
+            <!-- Animated Pixel Character Stage -->
+            <div class="pixel-hero-stage">
+                <div class="pixel-character-group">
+                    <div class="pixel-sprite hero-sprite" id="hero-sprite">🧙‍♂️</div>
+                    <div class="pixel-sprite pet-sprite" id="pet-sprite">👾</div>
+                </div>
+                <div class="pixel-ground-track">
+                    <div class="pixel-ground-dots"></div>
+                </div>
+            </div>
+
+            <!-- Player Class & Level Stats Card -->
+            <div class="pixel-player-card">
+                <span class="card-item">CLASS: FULLSTACK WIZARD</span>
+                <span class="card-divider">|</span>
+                <span class="card-item">LVL: 99</span>
+                <span class="card-divider">|</span>
+                <span class="card-item">HP: 100/100 ⚡</span>
+            </div>
+
+            <!-- 10-Segmented 8-Bit Pixel Progress Bar -->
             <div class="pixel-bar-container">
                 <div class="pixel-blocks-wrapper" id="pixel-blocks-wrapper">
                     <div class="pixel-block"></div>
@@ -104,14 +189,14 @@
             </div>
 
             <div class="pixel-counter-row">
-                <span class="pixel-label">INITIALIZING PORTOFOLIO...</span>
+                <span class="pixel-label">LOADING PORTOFOLIO WORLD...</span>
                 <span class="pixel-percentage" id="loading-percentage">0%</span>
             </div>
 
-            <!-- 8-Bit Pixel Status Dialog -->
+            <!-- 8-Bit Retro Status Dialog -->
             <div class="pixel-status-dialog">
                 <span class="pixel-dialog-icon">💬</span>
-                <span class="pixel-dialog-text" id="loading-status">LOADING ALFAN PORTOFOLIO...</span>
+                <span class="pixel-dialog-text" id="loading-status">INITIALIZING ALFAN PORTOFOLIO...</span>
             </div>
 
             <!-- Flashing Arcade Press Start Button -->
@@ -122,7 +207,7 @@
 
         <!-- Arcade Bottom Footer -->
         <div class="arcade-footer">
-            <span>© 2026 ALFAN DEV • PRESS SPACE OR CLICK ANYWHERE</span>
+            <span>© 2026 ALFAN DEV • PRESS [ENTER] OR CLICK TO START</span>
         </div>
     </div>
 
@@ -173,12 +258,12 @@
             <h2 class="up">My</h2>
         </div>
         <div class="opening">
-            <h1 class="judul">portofolio</h1>
+            <h1 class="judul">portofo<img src="aset/image.png" class="gambar-l" alt="l">io</h1>
         </div>
         <div>
             <h3 class="teksbawah" id="typing-text">Student Developer & Designer</h3>
         </div>
-        <img src="aset/image.png" class="foto-me" alt="Alfan Profile">
+        <!-- <img src="aset/image.png" class="foto-me" alt="Alfan Profile"> -->
         <a href="#intro" class="scroll-down-btn" aria-label="Scroll Down">
             <span>SCROLL</span>
             <div class="mouse-icon">
@@ -492,9 +577,9 @@
             </div>
             <!-- Game Select Tabs -->
             <div class="game-tabs">
-                <button class="game-tab-btn active" data-game="catcher">⭐ CATCHER</button>
+                <button class="game-tab-btn" data-game="catcher">⭐ CATCHER</button>
                 <button class="game-tab-btn" data-game="runner">🦖 RUNNER</button>
-                <button class="game-tab-btn" data-game="shooter">🚀 SHOOTER</button>
+                <button class="game-tab-btn" data-game="2048">🔢 2048</button>
             </div>
 
             <!-- Avatar Skin Selector -->
@@ -527,11 +612,19 @@
                     <div class="runner-ground"></div>
                 </div>
 
-                <!-- CANVAS FOR GAME 3: SHOOTER -->
-                <div id="game-canvas-shooter" class="game-canvas game-view">
-                    <div id="shooter-player" class="shooter-player">🚀</div>
-                    <div id="shooter-bullet" class="shooter-bullet">⚡</div>
-                    <div id="shooter-enemy" class="shooter-enemy">🛸</div>
+                <!-- CANVAS FOR GAME 3: 2048 -->
+                <div id="game-canvas-2048" class="game-canvas game-view">
+                    <div id="grid-2048">
+                        <div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div>
+                        <div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div>
+                        <div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div>
+                        <div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div><div class="cell-2048"></div>
+                        
+                        <div id="game-over-2048" class="game-over-overlay" style="display:none;">
+                            <h2>GAME OVER!</h2>
+                            <button id="retry-2048">TRY AGAIN</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="game-legend-catcher" class="game-legend">

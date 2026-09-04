@@ -1,13 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // ==========================================
-    // AUTHENTIC 8-BIT RETRO ARCADE LOADING SCREEN
-    // ==========================================
+    // ==========================================================================
+    // NEW 8-BIT RETRO PIXEL ADVENTURE LOADING SCREEN JS
+    // ==========================================================================
     const loadingScreen = document.getElementById('loading-screen');
     const percentageText = document.getElementById('loading-percentage');
     const statusText = document.getElementById('loading-status');
     const startBtn = document.getElementById('loading-start-btn');
     const heroSection = document.getElementById('hero');
     const pixelBlocks = document.querySelectorAll('.pixel-block');
+    const pixelChest = document.getElementById('pixel-chest');
 
     // Pixel Starfield Canvas Background
     const starfieldCanvas = document.getElementById('pixel-starfield');
@@ -16,18 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
         let width = starfieldCanvas.width = window.innerWidth;
         let height = starfieldCanvas.height = window.innerHeight;
 
-        const stars = Array.from({ length: 45 }, () => ({
+        const stars = Array.from({ length: 50 }, () => ({
             x: Math.floor(Math.random() * width),
             y: Math.floor(Math.random() * height),
             size: Math.random() > 0.7 ? 3 : 2,
-            speed: Math.random() * 0.8 + 0.2,
-            color: ['#ffffff', '#38bdf8', '#facc15', '#4ade80'][Math.floor(Math.random() * 4)]
+            speed: Math.random() * 0.8 + 0.3,
+            color: ['#ffffff', '#38bdf8', '#facc15', '#4ade80', '#c084fc'][Math.floor(Math.random() * 5)]
         }));
 
         const drawStarfield = () => {
-            ctx.fillStyle = '#04040a';
-            ctx.fillRect(0, 0, width, height);
-
+            ctx.clearRect(0, 0, width, height);
             stars.forEach(star => {
                 ctx.fillStyle = star.color;
                 ctx.fillRect(star.x, star.y, star.size, star.size);
@@ -39,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
-        const starInterval = setInterval(drawStarfield, 40);
+        const starInterval = setInterval(drawStarfield, 35);
         window.addEventListener('resize', () => {
             width = starfieldCanvas.width = window.innerWidth;
             height = starfieldCanvas.height = window.innerHeight;
@@ -69,9 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const playLevelUpSound = () => {
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
         notes.forEach((freq, idx) => {
-            setTimeout(() => playRetroBeep(freq, 0.1), idx * 80);
+            setTimeout(() => playRetroBeep(freq, 0.08), idx * 70);
         });
     };
 
@@ -83,12 +82,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (loadingScreen) {
         const statusDialogs = [
-            { pct: 0, msg: 'LOADING 8-BIT SPRITES...' },
-            { pct: 20, msg: 'POWERING UP NES ENGINE...' },
-            { pct: 40, msg: 'PRELOADING WORLD 1-1 ASSETS...' },
-            { pct: 60, msg: 'CONNECTING TO ALFAN PORTFOLIO...' },
-            { pct: 80, msg: 'INITIALIZING PLAYER 1...' },
-            { pct: 100, msg: '● READY! PRESS ENTER TO PLAY' }
+            { pct: 0, msg: '🎮 INITIALIZING 8-BIT PIXEL ENGINE...' },
+            { pct: 20, msg: '🎨 APPLYING WEBSITE COLOR PALETTE...' },
+            { pct: 40, msg: '⚡ PRELOADING DEV STATS & PROJECTS...' },
+            { pct: 60, msg: '💎 UNLOCKING PIXEL ACHIEVEMENTS...' },
+            { pct: 80, msg: '🚀 PREPARING ALFAN PORTOFOLIO WORLD...' },
+            { pct: 100, msg: '✨ READY! PRESS ENTER OR CLICK TO PLAY' }
         ];
 
         let progress = 0;
@@ -102,6 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isDone) return;
             isDone = true;
             playLevelUpSound();
+
+            if (pixelChest) pixelChest.textContent = '🔓';
 
             loadingScreen.classList.add('fade-out');
             setTimeout(() => {
@@ -122,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const activeBlockCount = Math.min(10, Math.floor(currentPct / 10));
             if (activeBlockCount > lastActiveBlockCount) {
                 lastActiveBlockCount = activeBlockCount;
-                playRetroBeep(350 + (activeBlockCount * 50), 0.05);
+                playRetroBeep(380 + (activeBlockCount * 45), 0.05);
             }
 
             pixelBlocks.forEach((block, idx) => {
@@ -151,9 +152,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     startBtn.addEventListener('click', finishLoadingScreen);
                 }
 
+                if (pixelChest) pixelChest.textContent = '💎';
+
+                // Listen for ENTER or SPACE keypress
+                const handleKeyDown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        finishLoadingScreen();
+                        window.removeEventListener('keydown', handleKeyDown);
+                    }
+                };
+                window.addEventListener('keydown', handleKeyDown);
+
+                // Auto finish after 2.5s if user doesn't press button
                 setTimeout(() => {
                     finishLoadingScreen();
-                }, 2200);
+                }, 2500);
             }
         };
 
@@ -579,6 +592,7 @@ Thank you for reviewing my CV!
     const timerBox = document.getElementById('timer-box');
     const tabBtns = document.querySelectorAll('.game-tab-btn');
     const skinOpts = document.querySelectorAll('.skin-opt');
+    const skinSelector = document.querySelector('.skin-selector');
 
     // Catcher Game Elements
     const canvasCatcher = document.getElementById('game-canvas-catcher');
@@ -630,23 +644,18 @@ Thank you for reviewing my CV!
     let obstacleX = 420;
     let runnerSpeed = 9;
 
-    // Game 3 State
-    let shooterScore = 0;
-    let shooterHighscore = parseInt(localStorage.getItem('pixel_shooter_highscore') || '0', 10);
-    let shooterX = 50; // percentage
-    let bulletY = 45;
-    let bulletX = 50;
-    let bulletActive = false;
-    let enemyX = 50;
-    let enemyY = 10;
-    let enemyDir = 1;
+    // Game 3 State (2048)
+    let grid2048 = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    let score2048 = 0;
+    let highscore2048 = parseInt(localStorage.getItem('pixel_2048_highscore') || '0', 10);
+    let gameEnded2048 = false;
 
     const updateHighscoreDisplay = () => {
         let currentHigh = catcherHighscore;
         if (activeGameMode === 'runner') currentHigh = runnerHighscore;
-        if (activeGameMode === 'shooter') currentHigh = shooterHighscore;
+        if (activeGameMode === '2048') currentHigh = highscore2048;
         if (highscoreEl) highscoreEl.innerText = currentHigh;
-        if (scoreEl) scoreEl.innerText = 0;
+        if (scoreEl) scoreEl.innerText = activeGameMode === '2048' ? score2048 : (activeGameMode === 'runner' ? runnerScore : catcherScore);
     };
 
     const updatePlayerSkins = () => {
@@ -679,24 +688,31 @@ Thank you for reviewing my CV!
 
             canvasCatcher.classList.remove('active');
             canvasRunner.classList.remove('active');
-            canvasShooter.classList.remove('active');
+            const canvas2048El = document.getElementById('game-canvas-2048');
+            if (canvas2048El) canvas2048El.classList.remove('active');
             controlsCatcher.style.display = 'none';
             controlsRunner.style.display = 'none';
-            controlsShooter.style.display = 'none';
+            if (controlsShooter) controlsShooter.style.display = 'none';
             legendCatcher.style.display = 'none';
             if (timerBox) timerBox.style.display = 'none';
+            if (skinSelector) skinSelector.style.display = 'none';
 
             if (activeGameMode === 'catcher') {
                 canvasCatcher.classList.add('active');
                 controlsCatcher.style.display = 'flex';
                 legendCatcher.style.display = 'flex';
                 if (timerBox) timerBox.style.display = 'inline';
+                if (startGameBtn) startGameBtn.style.display = 'block';
+                if (skinSelector) skinSelector.style.display = 'flex';
             } else if (activeGameMode === 'runner') {
                 canvasRunner.classList.add('active');
                 controlsRunner.style.display = 'flex';
-            } else if (activeGameMode === 'shooter') {
-                canvasShooter.classList.add('active');
-                controlsShooter.style.display = 'flex';
+                if (startGameBtn) startGameBtn.style.display = 'block';
+                if (skinSelector) skinSelector.style.display = 'flex';
+            } else if (activeGameMode === '2048') {
+                const canvas2048 = document.getElementById('game-canvas-2048');
+                if (canvas2048) canvas2048.classList.add('active');
+                if (startGameBtn) startGameBtn.style.display = 'block';
             }
             updateHighscoreDisplay();
         });
@@ -769,12 +785,18 @@ Thank you for reviewing my CV!
                 e.preventDefault();
                 triggerRunnerJump();
             }
-        } else if (activeGameMode === 'shooter') {
-            if (e.key === 'ArrowLeft') movePlayer('left');
-            if (e.key === 'ArrowRight') movePlayer('right');
-            if (e.key === ' ' || e.key === 'ArrowUp') {
+        } else if (activeGameMode === '2048') {
+            if (gameEnded2048) return;
+            let moved = false;
+            if (e.key === 'ArrowUp' || e.key === 'w') moved = slide2048('up');
+            if (e.key === 'ArrowDown' || e.key === 's') moved = slide2048('down');
+            if (e.key === 'ArrowLeft' || e.key === 'a') moved = slide2048('left');
+            if (e.key === 'ArrowRight' || e.key === 'd') moved = slide2048('right');
+            if (moved) {
                 e.preventDefault();
-                triggerShooterFire();
+                spawnTile2048();
+                render2048();
+                checkGameOver2048();
             }
         }
     });
@@ -794,15 +816,123 @@ Thank you for reviewing my CV!
         }
     };
 
-    const spawnShooterEnemy = () => {
-        enemyX = Math.floor(Math.random() * 70) + 15;
-        enemyY = 10;
-        enemyDir = Math.random() > 0.5 ? 1 : -1;
-        const enemyIcons = ['🛸', '👾', '🪐'];
-        if (shooterEnemy) {
-            shooterEnemy.innerText = enemyIcons[Math.floor(Math.random() * enemyIcons.length)];
-            shooterEnemy.style.left = enemyX + '%';
-            shooterEnemy.style.top = enemyY + 'px';
+    const retryBtn2048 = document.getElementById('retry-2048');
+    if (retryBtn2048) {
+        retryBtn2048.addEventListener('click', () => {
+            init2048();
+        });
+    }
+
+    const init2048 = () => {
+        grid2048 = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+        score2048 = 0;
+        gameEnded2048 = false;
+        const gameOverScreen2048 = document.getElementById('game-over-2048');
+        if (gameOverScreen2048) gameOverScreen2048.style.display = 'none';
+        if (scoreEl) scoreEl.innerText = score2048;
+        spawnTile2048();
+        spawnTile2048();
+        render2048();
+    };
+
+    const spawnTile2048 = () => {
+        let empty = [];
+        for(let r=0; r<4; r++) {
+            for(let c=0; c<4; c++) {
+                if(grid2048[r][c] === 0) empty.push({r,c});
+            }
+        }
+        if(empty.length > 0) {
+            let pos = empty[Math.floor(Math.random() * empty.length)];
+            grid2048[pos.r][pos.c] = Math.random() < 0.9 ? 2 : 4;
+        }
+    };
+
+    const render2048 = () => {
+        const gridContainer2048 = document.getElementById('grid-2048');
+        if (!gridContainer2048) return;
+        gridContainer2048.querySelectorAll('.tile-2048').forEach(t => t.remove());
+        
+        for(let r=0; r<4; r++) {
+            for(let c=0; c<4; c++) {
+                let val = grid2048[r][c];
+                if(val > 0) {
+                    let tile = document.createElement('div');
+                    tile.classList.add('tile-2048');
+                    tile.classList.add(`tile-pos-${r}-${c}`);
+                    tile.setAttribute('data-val', val);
+                    tile.innerText = val;
+                    gridContainer2048.appendChild(tile);
+                }
+            }
+        }
+        if (scoreEl) scoreEl.innerText = score2048;
+        if (score2048 > highscore2048) {
+            highscore2048 = score2048;
+            localStorage.setItem('pixel_2048_highscore', highscore2048);
+            if (highscoreEl && activeGameMode === '2048') highscoreEl.innerText = highscore2048;
+        }
+    };
+
+    const slide2048 = (dir) => {
+        let moved = false;
+        const rotate = (matrix) => {
+            let result = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+            for(let r=0; r<4; r++) {
+                for(let c=0; c<4; c++) {
+                    result[c][3-r] = matrix[r][c];
+                }
+            }
+            return result;
+        };
+        
+        let m = grid2048;
+        if (dir === 'right') m = rotate(rotate(m));
+        if (dir === 'down') m = rotate(m);
+        if (dir === 'up') m = rotate(rotate(rotate(m)));
+
+        for (let r=0; r<4; r++) {
+            let row = m[r].filter(v => v > 0);
+            for (let i=0; i<row.length-1; i++) {
+                if (row[i] === row[i+1]) {
+                    row[i] *= 2;
+                    score2048 += row[i];
+                    row.splice(i+1, 1);
+                }
+            }
+            while(row.length < 4) row.push(0);
+            for (let c=0; c<4; c++) {
+                if(m[r][c] !== row[c]) moved = true;
+                m[r][c] = row[c];
+            }
+        }
+
+        if (dir === 'right') m = rotate(rotate(m));
+        if (dir === 'down') m = rotate(rotate(rotate(m)));
+        if (dir === 'up') m = rotate(m);
+
+        grid2048 = m;
+        if (moved) playCustomPitch(400, 0.05);
+        return moved;
+    };
+
+    const checkGameOver2048 = () => {
+        for(let r=0; r<4; r++) {
+            for(let c=0; c<4; c++) {
+                if(grid2048[r][c] === 0) return;
+            }
+        }
+        for(let r=0; r<4; r++) {
+            for(let c=0; c<4; c++) {
+                if(c < 3 && grid2048[r][c] === grid2048[r][c+1]) return;
+                if(r < 3 && grid2048[r][c] === grid2048[r+1][c]) return;
+            }
+        }
+        gameEnded2048 = true;
+        const gameOverScreen2048 = document.getElementById('game-over-2048');
+        if (gameOverScreen2048) {
+            gameOverScreen2048.style.display = 'flex';
+            playCustomPitch(200, 0.4);
         }
     };
 
@@ -869,7 +999,7 @@ Thank you for reviewing my CV!
                 }, 1000);
 
                 gameLoopInterval = setInterval(() => {
-                    itemY += 14;
+                    itemY += 3.2; // 14px/70ms scaled to 16ms
                     if (itemEl) itemEl.style.top = itemY + 'px';
 
                     if (itemY >= 190) {
@@ -906,13 +1036,13 @@ Thank you for reviewing my CV!
                         }
                         spawnItem();
                     }
-                }, 70);
+                }, 16); // 60 FPS
 
             } else if (activeGameMode === 'runner') {
                 // GAME 2: PIXEL RUNNER
                 runnerScore = 0;
                 obstacleX = 420;
-                runnerSpeed = 10;
+                runnerSpeed = 4; // 10px/40ms scaled to 16ms
                 if (scoreEl) scoreEl.innerText = runnerScore;
 
                 const obstacleIcons = ['🌵', '☄️', '🪨'];
@@ -934,73 +1064,23 @@ Thank you for reviewing my CV!
                         alert(msg);
                         return;
                     }
-
                     if (obstacleX <= -30) {
                         obstacleX = 420;
-                        runnerScore += 100;
+                        runnerScore += 10;
                         if (scoreEl) scoreEl.innerText = runnerScore;
-                        runnerSpeed = Math.min(18, runnerSpeed + 0.5);
+                        playCustomPitch(587, 0.05);
+
+                        // Increase speed every obstacle dodge
+                        runnerSpeed = Math.min(7.2, runnerSpeed + 0.2); // Scaled max and increment
                         if (runnerObstacle) {
                             runnerObstacle.innerText = obstacleIcons[Math.floor(Math.random() * obstacleIcons.length)];
                         }
                     }
-                }, 40);
+                }, 16); // 60 FPS
 
-            } else if (activeGameMode === 'shooter') {
-                // GAME 3: SPACE SHOOTER
-                shooterScore = 0;
-                bulletActive = false;
-                if (scoreEl) scoreEl.innerText = shooterScore;
-
-                spawnShooterEnemy();
-
-                gameLoopInterval = setInterval(() => {
-                    // Enemy horizontal patrol & descend
-                    enemyX += enemyDir * 3;
-                    if (enemyX >= 85 || enemyX <= 15) enemyDir *= -1;
-                    enemyY += 1.2;
-
-                    if (shooterEnemy) {
-                        shooterEnemy.style.left = enemyX + '%';
-                        shooterEnemy.style.top = enemyY + 'px';
-                    }
-
-                    // Bullet movement
-                    if (bulletActive) {
-                        bulletY += 16;
-                        if (shooterBullet) shooterBullet.style.bottom = bulletY + 'px';
-
-                        // Bullet hits enemy
-                        if (bulletY >= 180 && Math.abs(bulletX - enemyX) < 15) {
-                            shooterScore += 150;
-                            if (scoreEl) scoreEl.innerText = shooterScore;
-                            playCustomPitch(750, 0.15); // Blast sound
-                            bulletActive = false;
-                            if (shooterBullet) shooterBullet.style.display = 'none';
-                            spawnShooterEnemy();
-                        }
-
-                        // Bullet off screen
-                        if (bulletY >= 230) {
-                            bulletActive = false;
-                            if (shooterBullet) shooterBullet.style.display = 'none';
-                        }
-                    }
-
-                    // Enemy reaches player ground -> Game Over
-                    if (enemyY >= 180) {
-                        stopGame();
-                        playCustomPitch(110, 0.4);
-                        let msg = `💥 ALIEN INVASION! GAME OVER!\nYour Shooter Score: ${shooterScore} Points!`;
-                        if (shooterScore > shooterHighscore) {
-                            shooterHighscore = shooterScore;
-                            localStorage.setItem('pixel_shooter_highscore', shooterHighscore);
-                            if (highscoreEl) highscoreEl.innerText = shooterHighscore;
-                            msg = `🏆 NEW HIGH SCORE RECORD! 🎉\nShooter Score: ${shooterScore} Points!`;
-                        }
-                        alert(msg);
-                    }
-                }, 40);
+            } else if (activeGameMode === '2048') {
+                // GAME 3: 2048
+                init2048();
             }
         });
     }
